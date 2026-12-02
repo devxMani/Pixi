@@ -25,6 +25,13 @@ npm run dev
 
 Open http://localhost:3000. By default the same-origin proxy forwards API requests to `http://127.0.0.1:8000/api/v1`. Set `PIXI_API_BASE_URL` in `.env.local` only when your local backend lives elsewhere.
 
+## Public routes
+
+- `/` serves the Miso interactive product preview from `public/demo/index.html`.
+- `/workspace` serves the Next.js Reliability Workspace. In production it is explicitly read-only and does not call the development-only API. In local development, follow the backend setup above to use persistent project/scenario/run workflows.
+
+The Miso preview uses a deterministic in-browser agent and browser-local state. Do not present its simulated conversations or metrics as real customer-agent evidence.
+
 ## Checks
 
 ```bash
