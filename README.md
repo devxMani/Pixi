@@ -1,9 +1,4 @@
-
-
-
-
-
-
+<img width="1181" height="727" alt="Screenshot 2026-12-02 at 9 22 49 PM" src="https://github.com/user-attachments/assets/3a521b6d-052a-4e6f-8c2e-fd05dfa822c1" />
 
 # Pixi
 
