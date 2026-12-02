@@ -12,6 +12,10 @@ The MVP is for engineers building or operating voice agents who need to investig
 
 See Product specification at docs/PRODUCT_SPEC.md, Architecture at docs/ARCHITECTURE.md, Prototype audit at docs/PROTOTYPE_AUDIT.md, Roadmap at ROADMAP.md, Engineering guide at docs/ENGINEERING_GUIDE.md, and Contributing at CONTRIBUTING.md.
 
+## Public product preview
+
+The Vercel-facing Next.js app serves the Miso interactive product preview at `/` from `web/public/demo/index.html`. The reliability workspace is available at `/workspace`. The public workspace is intentionally read-only while authentication, project authorization, and production API hardening are incomplete; it does not attempt to contact the development-only API. The Miso experience uses a deterministic in-browser demo agent and browser-local state. It must not be presented as a live production-agent integration or customer-call monitor.
+
 ## Run locally
 
 Requires Python 3.11+ and Node.js 20.9+ (Node 22 recommended). The main UI and API run as two local processes.

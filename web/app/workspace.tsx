@@ -19,6 +19,10 @@ import type {
 type View = "overview" | "scenarios" | "runs" | "candidates" | "setup";
 type Notice = { kind: "info" | "success" | "error"; text: string } | null;
 
+// Public deployments are intentionally read-only until authentication and
+// project-level authorization are implemented.
+const PUBLIC_PREVIEW = process.env.NODE_ENV === "production";
+
 const NAV = [
   { id: "overview", label: "Overview", icon: Gauge },
   { id: "scenarios", label: "Scenarios", icon: Layers3 },
@@ -319,6 +323,15 @@ export default function Workspace() {
 
   useEffect(() => {
     let active = true;
+    if (PUBLIC_PREVIEW) {
+      setConnected(false);
+      setNotice({
+        kind: "info",
+        text: "Public preview: persistent projects, saved runs, and agent connections are disabled here. Run Pixi locally to use the full workspace.",
+      });
+      setLoading(false);
+      return () => { active = false; };
+    }
     getProjects()
       .then((data) => {
         if (!active) return;
@@ -703,7 +716,7 @@ export default function Workspace() {
   );
 
   return (
-    <div className="app-shell">
+    <div className={"app-shell" + (PUBLIC_PREVIEW ? " preview-readonly" : "")}>
       <aside className="sidebar">
         <div className="brand"><div className="brand-mark">P</div><div><div className="brand-name">pixi</div><div className="brand-sub">VOICE RELIABILITY</div></div></div>
         <div>
@@ -724,8 +737,8 @@ export default function Workspace() {
         </div>
         <div className="sidebar-bottom">
           <div className="local-state">
-            <strong><span className={"dot " + (connected ? "" : "amber")} />{connected ? "API connected" : "API not connected"}</strong>
-            <p>{connected ? "Local workspace · evidence saved to your configured database." : "Start FastAPI and refresh the page to load projects."}</p>
+            <strong><span className={"dot " + (connected ? "" : "amber")} />{PUBLIC_PREVIEW ? "Public preview" : connected ? "API connected" : "API not connected"}</strong>
+            <p>{PUBLIC_PREVIEW ? "Read-only product preview. Backend workflows are available in local development." : connected ? "Local workspace · evidence saved to your configured database." : "Start FastAPI and refresh the page to load projects."}</p>
           </div>
           <div className="sidebar-foot">EARLY ACCESS · LOCAL-FIRST</div>
         </div>
@@ -741,21 +754,23 @@ export default function Workspace() {
             </select>
           </div>
           <div className="topbar-actions">
-            <button className="btn secondary" type="button" onClick={() => setShowProjectModal(true)}><Plus size={14} /> New project</button>
-            <button className="btn secondary" type="button" onClick={() => void exportProject()} disabled={!projectId || busy === "export" || busy === "import"}>
-              {busy === "export" ? <LoaderCircle size={14} /> : <Download size={14} />} Backup
-            </button>
-            <input ref={fileInputRef} hidden type="file" accept=".json,application/json" onChange={(event) => void importProject(event)} />
-            <button className="btn ghost" type="button" onClick={() => fileInputRef.current?.click()} disabled={busy === "import"}><Upload size={14} /> Restore</button>
+            {PUBLIC_PREVIEW ? <a className="btn secondary" href="/">View product demo <ExternalLink size={13} /></a> : <>
+              <button className="btn secondary" type="button" onClick={() => setShowProjectModal(true)}><Plus size={14} /> New project</button>
+              <button className="btn secondary" type="button" onClick={() => void exportProject()} disabled={!projectId || busy === "export" || busy === "import"}>
+                {busy === "export" ? <LoaderCircle size={14} /> : <Download size={14} />} Backup
+              </button>
+              <input ref={fileInputRef} hidden type="file" accept=".json,application/json" onChange={(event) => void importProject(event)} />
+              <button className="btn ghost" type="button" onClick={() => fileInputRef.current?.click()} disabled={busy === "import"}><Upload size={14} /> Restore</button>
+            </>}
           </div>
         </header>
 
-        <main className="content">
+        <main className="content" inert={PUBLIC_PREVIEW}>
           <div className="page-header">
             <div><div className="eyebrow">{page.eyebrow}</div><h1>{page.title}</h1><p className="subtitle">{page.description}</p></div>
             <div className="inline">
               {project ? <span className="pill"><Database size={11} /> {project.name}</span> : null}
-              <span className="pill simulated">LOCAL DEVELOPMENT</span>
+              <span className="pill simulated">{PUBLIC_PREVIEW ? "PUBLIC PREVIEW" : "LOCAL DEVELOPMENT"}</span>
             </div>
           </div>
 
@@ -763,17 +778,17 @@ export default function Workspace() {
 
           {!projects.length && !loading ? (
             <section className="panel" style={{ marginBottom: 17 }}>
-              <EmptyState icon={<Sparkles size={19} />} title="Your workspace starts here" description="Create a Pixi project to save scenarios, run evidence, candidate hypotheses, and review decisions." action={<button className="btn" type="button" onClick={() => setShowProjectModal(true)}><Plus size={14} /> Create first project</button>} />
+              <EmptyState icon={<Sparkles size={19} />} title={PUBLIC_PREVIEW ? "Explore the Pixi product demo" : "Your workspace starts here"} description={PUBLIC_PREVIEW ? "This hosted workspace is a read-only preview. Open the interactive Miso demo to explore Pixi, or run the full workspace locally." : "Create a Pixi project to save scenarios, run evidence, candidate hypotheses, and review decisions."} action={PUBLIC_PREVIEW ? <span className="hint">Use “View product demo” in the top bar to explore the interactive preview.</span> : <button className="btn" type="button" onClick={() => setShowProjectModal(true)}><Plus size={14} /> Create first project</button>} />
             </section>
           ) : null}
 
           {view === "overview" ? (
             <div className="grid">
               <div className="grid metrics">
-                <MetricCard label="Scenarios" value={scenarios.length} foot="Saved test cases" />
-                <MetricCard label="Total runs" value={runs.length} foot="Saved evidence records" tone="green" />
-                <MetricCard label="Failed runs" value={failedCount} foot="Cases needing attention" tone={failedCount ? "red" : "green"} />
-                <MetricCard label="Live runs" value={liveCount} foot="External bridge evidence" tone="amber" />
+                <MetricCard label="Scenarios" value={PUBLIC_PREVIEW ? "—" : scenarios.length} foot={PUBLIC_PREVIEW ? "Unavailable in public preview" : "Saved test cases"} />
+                <MetricCard label="Total runs" value={PUBLIC_PREVIEW ? "—" : runs.length} foot={PUBLIC_PREVIEW ? "Backend not enabled" : "Saved evidence records"} tone="green" />
+                <MetricCard label="Failed runs" value={PUBLIC_PREVIEW ? "—" : failedCount} foot={PUBLIC_PREVIEW ? "No public run data" : "Cases needing attention"} tone={failedCount ? "red" : "green"} />
+                <MetricCard label="Live runs" value={PUBLIC_PREVIEW ? "—" : liveCount} foot={PUBLIC_PREVIEW ? "No agent connected" : "External bridge evidence"} tone="amber" />
               </div>
               <div className="callout"><div className="callout-icon"><ShieldCheck size={17} /></div><div style={{ flex: 1 }}><h3>Evidence first. No automatic production mutations.</h3><p>Pixi stores scenario snapshots, observations, assertion outcomes, candidate/version provenance, and review history. A candidate requires a passing live-evidence gate and a human decision; Pixi does not deploy it.</p></div></div>
               <div className="grid two-col">
@@ -991,7 +1006,7 @@ export default function Workspace() {
           ) : null}
 
           {loading ? <div className="hint" style={{ marginTop: 17 }}><LoaderCircle size={13} /> Syncing saved project state…</div> : null}
-          <footer style={{ marginTop: 23, display: "flex", justifyContent: "space-between", gap: 14, color: "var(--subtle)", fontSize: 10 }}><span>Pixi · evidence before confidence</span><span>Development-only API · no automatic production mutation</span></footer>
+          <footer style={{ marginTop: 23, display: "flex", justifyContent: "space-between", gap: 14, color: "var(--subtle)", fontSize: 10 }}><span>Pixi · evidence before confidence</span><span>{PUBLIC_PREVIEW ? "Read-only public preview · no customer data or live agent connection" : "Development API · no automatic production mutation"}</span></footer>
         </main>
       </div>
 
