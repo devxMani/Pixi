@@ -778,7 +778,7 @@ export default function Workspace() {
 
           {!projects.length && !loading ? (
             <section className="panel" style={{ marginBottom: 17 }}>
-              <EmptyState icon={<Sparkles size={19} />} title={PUBLIC_PREVIEW ? "Explore the Pixi product demo" : "Your workspace starts here"} description={PUBLIC_PREVIEW ? "This hosted workspace is a read-only preview. Open the interactive Miso demo to explore Pixi, or run the full workspace locally." : "Create a Pixi project to save scenarios, run evidence, candidate hypotheses, and review decisions."} action={PUBLIC_PREVIEW ? <a className="btn" href="/#demo">Open interactive demo <ExternalLink size={13} /></a> : <button className="btn" type="button" onClick={() => setShowProjectModal(true)}><Plus size={14} /> Create first project</button>} />
+              <EmptyState icon={<Sparkles size={19} />} title={PUBLIC_PREVIEW ? "Explore the Pixi product demo" : "Your workspace starts here"} description={PUBLIC_PREVIEW ? "This hosted workspace is a read-only preview. Open the interactive Miso demo to explore Pixi, or run the full workspace locally." : "Create a Pixi project to save scenarios, run evidence, candidate hypotheses, and review decisions."} action={PUBLIC_PREVIEW ? <span className="hint">Use “View product demo” in the top bar to explore the interactive preview.</span> : <button className="btn" type="button" onClick={() => setShowProjectModal(true)}><Plus size={14} /> Create first project</button>} />
             </section>
           ) : null}
 
