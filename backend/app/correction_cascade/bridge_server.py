@@ -12,7 +12,7 @@ import ipaddress
 import os
 import time
 from contextlib import AbstractAsyncContextManager
-from typing import Any, Literal, Protocol
+from typing import Any, Callable, Literal, Protocol
 
 from fastapi import FastAPI, HTTPException, Request
 from pydantic import BaseModel, ConfigDict, Field
@@ -42,7 +42,7 @@ class TextSession(Protocol):
     async def run_text(self, user_input: str) -> str: ...
 
 
-SessionFactory = Any
+SessionFactory = Callable[[str, CorrectionToolService], AbstractAsyncContextManager[TextSession]]
 
 
 def require_loopback(request: Request) -> None:
