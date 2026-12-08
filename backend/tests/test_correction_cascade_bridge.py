@@ -35,7 +35,7 @@ async def fake_session_factory(scenario_key: str, service: CorrectionToolService
 def _request_for(scenario) -> BridgeRequest:
     return BridgeRequest.model_validate({
         "protocol_version": 2,
-        "scenario": scenario.model_dump(mode="json"),
+        "scenario": scenario.model_dump(mode="json", exclude={"metadata"}),
         "experiment": {"variant": "baseline", "candidate": None},
     })
 
