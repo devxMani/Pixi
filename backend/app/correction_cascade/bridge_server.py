@@ -12,11 +12,12 @@ import ipaddress
 import json
 import os
 import time
+from collections.abc import Callable
 from contextlib import AbstractAsyncContextManager
-from typing import Any, Callable, Literal, Protocol
+from typing import Any, Literal, Protocol
 
 from fastapi import FastAPI, HTTPException, Request
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict
 
 from app.correction_cascade.livekit_runtime import open_livekit_text_session
 from app.correction_cascade.scenarios import scenario_key
@@ -134,7 +135,7 @@ async def execute_protocol_v2(
                 })
     except HTTPException:
         raise
-    except Exception as exc:  # noqa: BLE001 - provider failures are returned as non-2xx/inconclusive
+    except Exception as exc:
         raise HTTPException(
             status_code=502,
             detail=f"LiveKit scenario execution failed ({type(exc).__name__}).",
