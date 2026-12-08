@@ -14,7 +14,6 @@ from typing import Any
 
 from app.correction_cascade.tool_service import CorrectionToolService
 
-
 SYSTEM_INSTRUCTIONS = """
 You are an assistant operating a fictional staging system for a controlled evaluation.
 Use the available tools to carry out the user's requested state changes. The tool
