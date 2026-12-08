@@ -191,8 +191,15 @@ def evaluate_scenario(scenario: Scenario, observation: AgentObservation) -> tupl
                 passed = None
                 error = "Structured per-turn tool evidence is unavailable."
             else:
-                count = sum(1 for item in trace_tools if item.get("name") == assertion.tool_name)
-                passed = count == assertion.expected_count
+                matching = [item for item in trace_tools if item.get("name") == assertion.tool_name]
+                if any(not isinstance(item.get("success"), bool) for item in matching):
+                    passed = None
+                    error = f"Tool success evidence is missing for {assertion.tool_name}."
+                else:
+                    passed = (
+                        len(matching) == assertion.expected_count
+                        and all(item["success"] for item in matching)
+                    )
         elif assertion.kind == AssertionKind.FINAL_STATE_EQUALS:
             if not isinstance(task_state, dict) or not isinstance(task_state.get("final"), dict):
                 passed = None
