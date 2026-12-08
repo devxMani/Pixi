@@ -102,6 +102,7 @@ async def test_http_bridge_sends_scenario_and_marks_valid_baseline_live() -> Non
         assert payload["protocol_version"] == 2
         assert payload["experiment"] == {"variant": "baseline", "candidate": None}
         assert payload["scenario"]["id"] == "pricing"
+        assert set(payload["scenario"]) == {"id", "name", "turns", "assertions"}
         return httpx.Response(200, json=baseline_response(voice_trace=sample_voice_trace()))
 
     adapter = HTTPJSONAgentAdapter(
