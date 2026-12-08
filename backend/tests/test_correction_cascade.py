@@ -256,3 +256,19 @@ def test_tool_call_count_is_inconclusive_when_success_flag_is_missing():
     checks = evaluate_scenario(scenario, observation)
     assert checks[0].passed is None
     assert "success evidence is missing" in checks[0].error.lower()
+
+
+
+def test_mock_time_parser_accepts_unambiguous_24_hour_values():
+    from app.correction_cascade.tool_service import _normalize_time
+
+    assert _normalize_time("17:00") == "17:00"
+    assert _normalize_time("5 PM") == "17:00"
+    assert _normalize_time("12 AM") == "00:00"
+
+
+def test_mock_time_parser_rejects_ambiguous_bare_hour():
+    from app.correction_cascade.tool_service import _normalize_time
+
+    with pytest.raises(ValueError, match="ambiguous time"):
+        _normalize_time("5")
