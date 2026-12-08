@@ -75,7 +75,7 @@ async def test_protocol_v2_bridge_rejects_candidate_until_staging_is_configured(
     scenario = correction_cascade_scenarios()[0]
     payload = {
         "protocol_version": 2,
-        "scenario": scenario.model_dump(mode="json"),
+        "scenario": scenario.model_dump(mode="json", exclude={"metadata"}),
         "experiment": {
             "variant": "candidate",
             "candidate": {
