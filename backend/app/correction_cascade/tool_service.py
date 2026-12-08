@@ -82,17 +82,24 @@ def _normalize_day(value: str) -> str:
 def _normalize_time(value: str) -> str:
     import re
 
-    match = re.fullmatch(r"\s*(\d{1,2})(?::(\d{2}))?\s*(am|pm)\s*", value, re.I)
+    match = re.fullmatch(r"\s*(\d{1,2})(?::(\d{2}))?\s*(am|pm)?\s*", value, re.I)
     if not match:
-        raise ValueError("time must use an hour with AM/PM, for example 5 PM")
+        raise ValueError("time must use AM/PM or 24-hour HH:MM format")
     hour = int(match.group(1))
-    minute = int(match.group(2) or "00")
-    suffix = match.group(3).lower()
-    if hour < 1 or hour > 12 or minute > 59:
+    minute_text = match.group(2)
+    suffix = (match.group(3) or "").lower()
+    if minute_text is None and not suffix:
+        raise ValueError("ambiguous time; include AM/PM or minutes in 24-hour format")
+    minute = int(minute_text or "00")
+    if minute > 59:
         raise ValueError("time is outside the supported range")
-    hour = (hour % 12) + (12 if suffix == "pm" else 0)
+    if suffix:
+        if hour < 1 or hour > 12:
+            raise ValueError("12-hour time is outside the supported range")
+        hour = (hour % 12) + (12 if suffix == "pm" else 0)
+    elif hour > 23:
+        raise ValueError("24-hour time is outside the supported range")
     return f"{hour:02d}:{minute:02d}"
-
 
 class CorrectionToolService:
     """Mutable mock state with exact audit events for the current conversation."""
