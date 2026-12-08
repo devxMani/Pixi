@@ -100,7 +100,7 @@ The optional extra pins the inspected LiveKit Agents SDK release:
 
 The wrapper uses LiveKit Agents' text-input testing interface:
 
-1. Create an AgentSession using inference.LLM.
+1. Create an AgentSession using inference.LLM with stt=None, vad=None and tts=None.
 2. Start a tool-enabled Agent.
 3. Call session.run(user_input=..., input_modality="text") sequentially for each scenario turn.
 4. Read assistant messages from the returned RunResult.events.
