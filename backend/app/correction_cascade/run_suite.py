@@ -16,7 +16,10 @@ from uuid import uuid4
 
 import httpx
 
-from app.correction_cascade.project_setup import ensure_project_and_scenarios, require_loopback_base_url
+from app.correction_cascade.project_setup import (
+    ensure_project_and_scenarios,
+    require_loopback_base_url,
+)
 from app.correction_cascade.scenarios import correction_cascade_scenarios, scenario_key
 
 REPETITIONS = 5
