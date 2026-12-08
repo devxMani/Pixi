@@ -143,6 +143,7 @@ In another shell, from backend/ with the same virtual environment:
 
     export APP_ENV=development
     export PIXI_AGENT_ENDPOINT="http://127.0.0.1:8765/evaluate"
+    export PIXI_AGENT_TIMEOUT_SECONDS=30
     uvicorn app.main:app --reload --port 8000
 
 The APP_ENV=development setting is for local use only. Do not deploy this API/proxy publicly or change the production guard to make the experiment work.
