@@ -55,5 +55,7 @@ jobs:
         run: python ../scripts/check_prototype.py
       - name: Run tests
         run: pytest
+      - name: Diagnose LiveKit import ordering (temporary)
+        run: ruff check --select I --fix --diff app/correction_cascade/livekit_runtime.py || true
       - name: Lint
         run: ruff check app tests
