@@ -9,6 +9,7 @@ audio-input, VAD, TTS, or barge-in benchmark.
 from __future__ import annotations
 
 import ipaddress
+import json
 import os
 import time
 from contextlib import AbstractAsyncContextManager
