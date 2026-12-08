@@ -89,7 +89,7 @@ Three backwards-compatible assertion kinds are added:
 
 Missing trace, tool, or final-state path evidence produces an inconclusive check (passed=null with an error); it never turns into a pass or an inferred failure. Existing assertion kinds retain their previous behaviour.
 
-Scenario metadata is optional. Correction Cascade scenarios use metadata.correction_cascade.experiment and scenario_key to select the mock state seed. Empty metadata is omitted from protocol-v2 bridge requests to avoid changing existing payloads.
+Scenario metadata is stored inside Pixi to identify the six fixed experiment scenarios during project seeding. It is not forwarded over the HTTP bridge. The bridge routes using the existing protocol-v2 scenario name field, so the v2 request shape remains unchanged.
 
 ## LiveKit implementation
 
