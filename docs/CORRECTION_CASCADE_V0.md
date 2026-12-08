@@ -93,7 +93,7 @@ Scenario metadata is stored inside Pixi to identify the six fixed experiment sce
 
 ## LiveKit implementation
 
-The optional extra pins a compatible major range:
+The optional extra pins the inspected LiveKit Agents SDK release:
 
     cd backend
     pip install -e ".[dev,livekit]"
