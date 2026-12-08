@@ -58,18 +58,24 @@ class ScenarioAssertion(BaseModel):
             and (not self.tool_name or not self.tool_name.strip())
         ):
             raise ValueError("tool_name is required for tool assertions")
-        if self.kind == AssertionKind.LAST_TOOL_ARGUMENT_EQUALS:
-            if not self.tool_name or not self.argument_name or self.expected_value is None:
-                raise ValueError(
-                    "tool_name, argument_name, and expected_value are required "
-                    "for last_tool_argument_equals"
-                )
-        if self.kind == AssertionKind.TOOL_CALL_COUNT:
-            if not self.tool_name or self.expected_count is None:
-                raise ValueError("tool_name and expected_count are required for tool_call_count")
-        if self.kind == AssertionKind.FINAL_STATE_EQUALS:
-            if not self.state_path or self.expected_value is None:
-                raise ValueError("state_path and expected_value are required for final_state_equals")
+        if (
+            self.kind == AssertionKind.LAST_TOOL_ARGUMENT_EQUALS
+            and (not self.tool_name or not self.argument_name or self.expected_value is None)
+        ):
+            raise ValueError(
+                "tool_name, argument_name, and expected_value are required "
+                "for last_tool_argument_equals"
+            )
+        if (
+            self.kind == AssertionKind.TOOL_CALL_COUNT
+            and (not self.tool_name or self.expected_count is None)
+        ):
+            raise ValueError("tool_name and expected_count are required for tool_call_count")
+        if (
+            self.kind == AssertionKind.FINAL_STATE_EQUALS
+            and (not self.state_path or self.expected_value is None)
+        ):
+            raise ValueError("state_path and expected_value are required for final_state_equals")
         return self
 
 
