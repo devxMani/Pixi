@@ -64,6 +64,14 @@ cd web && npm install && npm run typecheck && npm run lint && npm run build
 
 GitHub Actions runs backend tests/migrations and a separate frontend typecheck/lint/build workflow on web changes.
 
+## Correction Cascade v0 experiment
+
+Pixi includes a local-only Correction Cascade v0 suite for six multi-turn correction scenarios, with a planned five repetitions per scenario. It adds assertions for the last observed tool argument, exact tool-call count, and nested final-state equality. Missing structured trace/final-state evidence is inconclusive rather than a pass.
+
+The optional LiveKit scripted-text bridge is in `backend/app/correction_cascade/`. It implements the existing protocol-v2 envelope, runs one AgentSession per scenario with all scripted turns in that same session, and uses a fresh fictional in-process tool state for each run. The bridge binds to loopback; Pixi's API remains guarded by APP_ENV=development. The bridge returns baseline evidence only in v0.
+
+See [Correction Cascade v0](docs/CORRECTION_CASCADE_V0.md) for the six scenario definitions, local setup, the 30-run command, trace semantics, limitations and analysis guidance. No experiment results are included in the repository until the suite has actually been run.
+
 ## Current functionality
 
 - Evidence policy distinguishes passed, failed, inconclusive, invalid_setup, and not_applicable outcomes.
