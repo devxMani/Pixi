@@ -144,7 +144,7 @@ The contract captures text transcript, a latency measurement, tool-call names, b
 
 ## Correction Cascade v0 optional trace extension
 
-Correction Cascade v0 keeps the protocol-v2 response envelope and the existing per-turn tool/latency structures. Its scenario definitions may include an optional scenario.metadata.correction_cascade object containing the experiment name and scenario key. The LiveKit bridge uses this metadata only for local scenario routing; the metadata and scenario assertions are not added to the agent's instructions. Empty metadata is omitted from older requests.
+Correction Cascade v0 keeps the protocol-v2 request shape and response envelope. Scenario metadata is stored inside Pixi for seeding and auditability, but is not forwarded to the bridge. The local bridge routes the six fixed scenarios using the existing protocol-v2 scenario name field; scenario assertions remain the existing assertions array and are not added to the agent's system instructions.
 
 The v0 bridge adds an optional voice_trace.task_state object. It contains schema_version, a deep-copied initial mock state, a deep-copied final mock state, and actual mock-tool events. Because the current BridgeVoiceTrace permits extra top-level fields, this is a trace-level extension rather than a change to the protocol-v2 envelope. The Pixi evaluator reads final-state paths only when this evidence is present; absent state evidence is inconclusive.
 
