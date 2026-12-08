@@ -148,6 +148,8 @@ Correction Cascade v0 keeps the protocol-v2 response envelope and the existing p
 
 The v0 bridge adds an optional voice_trace.task_state object. It contains schema_version, a deep-copied initial mock state, a deep-copied final mock state, and actual mock-tool events. Because the current BridgeVoiceTrace permits extra top-level fields, this is a trace-level extension rather than a change to the protocol-v2 envelope. The Pixi evaluator reads final-state paths only when this evidence is present; absent state evidence is inconclusive.
 
+Correction Cascade scenario routing metadata remains in Pixi's saved scenario definition and is not forwarded to the bridge. The local v0 bridge selects its scenario by the existing protocol-v2 scenario name. The scenario request continues to contain only the existing id, name, turns and assertions fields.
+
 The v0 bridge accepts only baseline experiments. It returns a conflict response for candidate variants until an isolated candidate staging mechanism and immutable candidate build selection are configured. It binds to loopback only and is for local development.
 
 For scripted-text LiveKit runs, only wall-clock text-input-to-completed-response timing is measured. STT processing, endpointing, LLM TTFT, TTS TTFB, barge-in, and interruption-recovery metrics remain null or are explicitly marked not measured. Do not interpret them as zero or as microphone-to-audio latency.
