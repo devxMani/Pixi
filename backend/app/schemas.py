@@ -24,6 +24,7 @@ class ScenarioCreate(BaseModel):
     name: str = Field(min_length=1, max_length=120)
     turns: list[str] = Field(min_length=1, max_length=100)
     assertions: list[ScenarioAssertion] = Field(min_length=1, max_length=50)
+    metadata: dict[str, Any] = Field(default_factory=dict)
 
     @field_validator("name")
     @classmethod
