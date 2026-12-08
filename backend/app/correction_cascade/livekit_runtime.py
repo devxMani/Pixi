@@ -160,7 +160,7 @@ async def open_livekit_text_session(
     if not model:
         raise RuntimeError("PIXI_LIVEKIT_LLM_MODEL must name a LiveKit Inference LLM model.")
     agent = _build_agent(tool_service)
-    session = AgentSession(llm=inference.LLM(model))
+    session = AgentSession(llm=inference.LLM(model), stt=None, vad=None, tts=None)
     async with session:
         await session.start(agent)
         yield LiveKitTextSession(session)
