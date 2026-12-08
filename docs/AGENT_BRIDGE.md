@@ -142,6 +142,18 @@ The gate reads persisted run checks, not caller-submitted booleans. It records t
 
 The contract captures text transcript, a latency measurement, tool-call names, build/version ID, and variant provenance. It does not yet standardize audio sample transport, timestamps for every turn, barge-in/interruption, VAD/endpointing traces, time-to-first-audio, or provider-specific cost details. These need runtime-specific extensions and tests.
 
+## Correction Cascade v0 optional trace extension
+
+Correction Cascade v0 keeps the protocol-v2 request shape and response envelope. Scenario metadata is stored inside Pixi for seeding and auditability, but is not forwarded to the bridge. The local bridge routes the six fixed scenarios using the existing protocol-v2 scenario name field; scenario assertions remain the existing assertions array and are not added to the agent's system instructions.
+
+The v0 bridge adds an optional voice_trace.task_state object. It contains schema_version, a deep-copied initial mock state, a deep-copied final mock state, and actual mock-tool events. Because the current BridgeVoiceTrace permits extra top-level fields, this is a trace-level extension rather than a change to the protocol-v2 envelope. The Pixi evaluator reads final-state paths only when this evidence is present; absent state evidence is inconclusive.
+
+Correction Cascade scenario routing metadata remains in Pixi's saved scenario definition and is not forwarded to the bridge. The local v0 bridge selects its scenario by the existing protocol-v2 scenario name. The scenario request continues to contain only the existing id, name, turns and assertions fields.
+
+The v0 bridge accepts only baseline experiments. It returns a conflict response for candidate variants until an isolated candidate staging mechanism and immutable candidate build selection are configured. It binds to loopback only and is for local development.
+
+For scripted-text LiveKit runs, only wall-clock text-input-to-completed-response timing is measured. STT processing, endpointing, LLM TTFT, TTS TTFB, barge-in, and interruption-recovery metrics remain null or are explicitly marked not measured. Do not interpret them as zero or as microphone-to-audio latency.
+
 ## Production checklist
 
 Before using real/customer traffic, add authentication and project authorization to Pixi, enforce egress/network policy, use managed secrets, add transcript redaction/retention controls, cap call volume and cost, and complete a security review. Pixi's current API is development-only until authentication and project authorization are implemented.

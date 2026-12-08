@@ -36,3 +36,6 @@ web/.next/
 web/out/
 web/.eslintcache
 web/tsconfig.tsbuildinfo
+
+# Local Correction Cascade v0 run outputs
+backend/app/correction_cascade/results/

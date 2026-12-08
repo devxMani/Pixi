@@ -296,6 +296,7 @@ def create_scenario(
         name=payload.name,
         turns=payload.turns,
         assertions=payload.assertions,
+        metadata=payload.metadata,
     )
     record = ScenarioRecord(
         id=scenario_id,
