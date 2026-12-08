@@ -181,7 +181,7 @@ class HTTPJSONAgentAdapter:
             headers["Authorization"] = f"Bearer {self.api_key}"
         payload = {
             "protocol_version": 2,
-            "scenario": scenario.model_dump(mode="json"),
+            "scenario": scenario.model_dump(mode="json", exclude={"metadata"}) | ({"metadata": scenario.metadata} if scenario.metadata else {}),
             "experiment": {
                 "variant": self.variant.value,
                 "candidate": self.candidate.model_dump(mode="json") if self.candidate else None,
