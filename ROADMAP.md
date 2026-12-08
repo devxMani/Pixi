@@ -50,6 +50,11 @@ Milestones are complete only when code and reproducible evidence support them.
 - [ ] Add realistic voice events such as barge-in, silence, endpointing, tool events, and latency.
 - [ ] Add bounded, opt-in live tests with strict spend/time limits and clear evidence provenance.
 
+- [x] Add structured assertions for observed tool arguments, tool-call counts, and final-state evidence; missing trace/state remains inconclusive.
+- [x] Select LiveKit Agents as the first runtime and add a loopback-only protocol-v2 scripted-text bridge plus six Correction Cascade v0 scenarios.
+- [ ] Verify the optional LiveKit wrapper against the operator's actual LiveKit Inference credentials/model and record the first observed 30-run baseline.
+- [ ] Extend the bridge with real audio input and measured speech-pipeline events after the text-session evaluation is stable.
+
 ## Phase 4 — Product workflow
 
 - [x] Create a local API-backed UI for projects, scenarios, fixture runs, checks, and saved history.
