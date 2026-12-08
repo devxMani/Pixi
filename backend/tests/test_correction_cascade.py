@@ -194,3 +194,65 @@ def test_scenario_metadata_is_optional_for_existing_definitions():
         assertions=[{"id": "hello", "kind": "contains", "expected_text": "hello"}],
     )
     assert scenario.metadata == {}
+
+
+
+def test_tool_call_count_fails_when_a_matching_call_failed():
+    scenario = Scenario(
+        id="eval",
+        name="Failed tool call",
+        turns=["set quantity"],
+        assertions=[
+            ScenarioAssertion(
+                id="one-successful-call",
+                kind=AssertionKind.TOOL_CALL_COUNT,
+                tool_name="set_cart_quantity",
+                expected_count=1,
+            )
+        ],
+    )
+    observation = AgentObservation(
+        evidence_mode=EvidenceMode.LIVE,
+        voice_trace={
+            "turns": [{
+                "tools": [{
+                    "name": "set_cart_quantity",
+                    "arguments": {"item": "Assam tea", "quantity": 0},
+                    "success": False,
+                    "error": "tool store unavailable",
+                }]
+            }]
+        },
+    )
+    checks = evaluate_scenario(scenario, observation)
+    assert checks[0].passed is False
+
+
+def test_tool_call_count_is_inconclusive_when_success_flag_is_missing():
+    scenario = Scenario(
+        id="eval",
+        name="Missing tool success evidence",
+        turns=["set quantity"],
+        assertions=[
+            ScenarioAssertion(
+                id="one-successful-call",
+                kind=AssertionKind.TOOL_CALL_COUNT,
+                tool_name="set_cart_quantity",
+                expected_count=1,
+            )
+        ],
+    )
+    observation = AgentObservation(
+        evidence_mode=EvidenceMode.LIVE,
+        voice_trace={
+            "turns": [{
+                "tools": [{
+                    "name": "set_cart_quantity",
+                    "arguments": {"item": "Assam tea", "quantity": 0},
+                }]
+            }]
+        },
+    )
+    checks = evaluate_scenario(scenario, observation)
+    assert checks[0].passed is None
+    assert "success evidence is missing" in checks[0].error.lower()
