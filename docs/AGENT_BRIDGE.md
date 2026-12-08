@@ -142,6 +142,16 @@ The gate reads persisted run checks, not caller-submitted booleans. It records t
 
 The contract captures text transcript, a latency measurement, tool-call names, build/version ID, and variant provenance. It does not yet standardize audio sample transport, timestamps for every turn, barge-in/interruption, VAD/endpointing traces, time-to-first-audio, or provider-specific cost details. These need runtime-specific extensions and tests.
 
+## Correction Cascade v0 optional trace extension
+
+Correction Cascade v0 keeps the protocol-v2 response envelope and the existing per-turn tool/latency structures. Its scenario definitions may include an optional scenario.metadata.correction_cascade object containing the experiment name and scenario key. The LiveKit bridge uses this metadata only for local scenario routing; the metadata and scenario assertions are not added to the agent's instructions. Empty metadata is omitted from older requests.
+
+The v0 bridge adds an optional voice_trace.task_state object. It contains schema_version, a deep-copied initial mock state, a deep-copied final mock state, and actual mock-tool events. Because the current BridgeVoiceTrace permits extra top-level fields, this is a trace-level extension rather than a change to the protocol-v2 envelope. The Pixi evaluator reads final-state paths only when this evidence is present; absent state evidence is inconclusive.
+
+The v0 bridge accepts only baseline experiments. It returns a conflict response for candidate variants until an isolated candidate staging mechanism and immutable candidate build selection are configured. It binds to loopback only and is for local development.
+
+For scripted-text LiveKit runs, only wall-clock text-input-to-completed-response timing is measured. STT processing, endpointing, LLM TTFT, TTS TTFB, barge-in, and interruption-recovery metrics remain null or are explicitly marked not measured. Do not interpret them as zero or as microphone-to-audio latency.
+
 ## Production checklist
 
 Before using real/customer traffic, add authentication and project authorization to Pixi, enforce egress/network policy, use managed secrets, add transcript redaction/retention controls, cap call volume and cost, and complete a security review. Pixi's current API is development-only until authentication and project authorization are implemented.
