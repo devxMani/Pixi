@@ -4,6 +4,10 @@ on:
   push:
     paths:
       - "backend/**"
+      - "docs/CORRECTION_CASCADE_V0.md"
+      - "docs/AGENT_BRIDGE.md"
+      - "README.md"
+      - "ROADMAP.md"
       - "index.html"
       - "console.html"
       - "scripts/check_prototype.py"
