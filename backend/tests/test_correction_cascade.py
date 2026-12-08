@@ -2,9 +2,9 @@ from __future__ import annotations
 
 import pytest
 
+from app.correction_cascade.run_suite import REPETITIONS
 from app.correction_cascade.scenarios import correction_cascade_scenarios, scenario_key
 from app.correction_cascade.tool_service import CorrectionToolService
-from app.correction_cascade.run_suite import REPETITIONS
 from app.domain.scenarios import (
     AgentObservation,
     AssertionKind,
