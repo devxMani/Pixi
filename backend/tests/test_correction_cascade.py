@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from app.correction_cascade.scenarios import correction_cascade_scenarios, scenario_key
 from app.correction_cascade.tool_service import CorrectionToolService
+from app.correction_cascade.run_suite import REPETITIONS
 from app.domain.scenarios import (
     AgentObservation,
     AssertionKind,
@@ -12,9 +13,11 @@ from app.domain.scenarios import (
 )
 
 
-def test_catalog_contains_six_unique_scenarios_with_five_turns_or_fewer():
+def test_catalog_and_runner_define_six_scenarios_times_five_repetitions():
     scenarios = correction_cascade_scenarios()
     assert len(scenarios) == 6
+    assert REPETITIONS == 5
+    assert len(scenarios) * REPETITIONS == 30
     assert len({scenario_key(item) for item in scenarios}) == 6
     assert all(1 <= len(item.turns) <= 12 for item in scenarios)
     assert all(item.metadata["correction_cascade"]["experiment"] == "correction-cascade-v0" for item in scenarios)
