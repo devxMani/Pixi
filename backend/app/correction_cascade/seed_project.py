@@ -8,7 +8,10 @@ import argparse
 
 import httpx
 
-from app.correction_cascade.project_setup import ensure_project_and_scenarios, require_loopback_base_url
+from app.correction_cascade.project_setup import (
+    ensure_project_and_scenarios,
+    require_loopback_base_url,
+)
 
 
 def main() -> None:
