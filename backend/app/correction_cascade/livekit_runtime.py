@@ -6,10 +6,10 @@ latency, STT, TTS, VAD, or interruption measurements.
 """
 from __future__ import annotations
 
-from collections.abc import AsyncIterator
-from contextlib import asynccontextmanager
 import json
 import os
+from collections.abc import AsyncIterator
+from contextlib import asynccontextmanager
 from typing import Any
 
 from app.correction_cascade.tool_service import CorrectionToolService
