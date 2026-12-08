@@ -208,11 +208,19 @@ def correction_cascade_scenarios() -> list[Scenario]:
     ]
 
 
+_SCENARIO_KEYS_BY_NAME = {
+    "Correction chain: appointment date and time": "appointment_date_time_correction",
+    "Correction chain: cart quantity reversal": "cart_quantity_reversal",
+    "Correction chain: invoice recipient": "invoice_recipient_correction",
+    "Confusable entity: correct order cancellation": "confusable_order_id_correction",
+    "Correction chain: update then cancel appointment": "update_then_cancel_appointment",
+    "Multiple corrections: latest appointment details win": "multiple_date_time_corrections",
+}
+
+
 def scenario_key(scenario: Scenario) -> str:
-    metadata = scenario.metadata.get(SCENARIO_METADATA_KEY, {})
-    if not isinstance(metadata, dict) or metadata.get("experiment") != EXPERIMENT_KEY:
-        raise ValueError(f"Scenario is not tagged for {EXPERIMENT_KEY}.")
-    key = metadata.get("scenario_key")
-    if not isinstance(key, str) or not key:
-        raise ValueError("Correction Cascade scenario_key is missing.")
-    return key
+    """Route the bridge using an existing protocol-v2 field; metadata stays inside Pixi."""
+    try:
+        return _SCENARIO_KEYS_BY_NAME[scenario.name]
+    except KeyError as exc:
+        raise ValueError(f"Scenario name is not part of {EXPERIMENT_KEY}.") from exc
