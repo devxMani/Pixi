@@ -84,7 +84,7 @@ Example shape (illustrative schema only; values must come from the current mock 
 Three backwards-compatible assertion kinds are added:
 
 - last_tool_argument_equals: compare a named argument on the last observed invocation of a specified tool.
-- tool_call_count: require an exact count of observed invocations of a specified tool.
+- tool_call_count: require an exact count of observed invocations of a specified tool and require every matching invocation to report success.
 - final_state_equals: compare a dot-separated path under voice_trace.task_state.final with an expected JSON value. Numeric list indexes are supported by the path reader.
 
 Missing trace, tool, or final-state path evidence produces an inconclusive check (passed=null with an error); it never turns into a pass or an inferred failure. Existing assertion kinds retain their previous behaviour.
