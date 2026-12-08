@@ -121,6 +121,7 @@ def test_structured_tool_and_final_state_assertions_pass():
                 "tools": [{
                     "name": "set_cart_quantity",
                     "arguments": {"item": "Assam tea", "quantity": 0},
+                    "success": True,
                 }]
             }],
             "task_state": {
