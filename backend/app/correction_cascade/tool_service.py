@@ -82,7 +82,7 @@ def _normalize_day(value: str) -> str:
 def _normalize_time(value: str) -> str:
     import re
 
-    match = re.fullmatch(r"\s*(\d{1,2})(?::(\d{2}))?\s*(am|pm)?\s*", value, re.I)
+    match = re.fullmatch(r"\s*(\d{1,2})(?::(\d{2}))?\s*(am|pm)?\s*", value, re.IGNORECASE)
     if not match:
         raise ValueError("time must use AM/PM or 24-hour HH:MM format")
     hour = int(match.group(1))
