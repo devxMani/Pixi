@@ -69,7 +69,6 @@ def ensure_project_and_scenarios(
             scenario_ids[key] = existing["id"]
             continue
 
-        definition = scenario.model_dump(mode="json")
         response = client.post(
             f"/api/v1/projects/{project_id}/scenarios",
             json={
