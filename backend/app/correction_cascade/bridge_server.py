@@ -103,7 +103,7 @@ async def execute_protocol_v2(
                     turn_tools.append({
                         "name": event["name"],
                         "arguments": event["arguments"],
-                        "output": str(event["output"]) if event["output"] is not None else None,
+                        "output": json.dumps(event["output"], ensure_ascii=False) if event["output"] is not None else None,
                         "latency_ms": event["latency_ms"],
                         "success": event["success"],
                         "error": event["error"],
